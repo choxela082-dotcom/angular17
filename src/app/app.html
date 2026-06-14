@@ -1,0 +1,52 @@
+<main class="todo-app">
+  <section class="todo-card">
+    <h1>{{ title() }}</h1>
+
+    <form class="todo-form" (ngSubmit)="addTodo()">
+      <input
+        type="text"
+        placeholder="Add a new task..."
+        [(ngModel)]="newTodo"
+        name="task"
+        aria-label="New todo"
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <p class="empty-state" *ngIf="todos().length === 0">
+      No tasks yet. Add your first TODO item.
+    </p>
+
+    <ul class="todo-list" *ngIf="todos().length > 0">
+      <li
+        *ngFor="let todo of todos(); trackBy: trackById"
+        [class.completed]="todo.completed"
+      >
+        <label>
+          <input
+            type="checkbox"
+            [checked]="todo.completed"
+            (change)="toggleTodo(todo.id)"
+          />
+          <span>{{ todo.title }}</span>
+        </label>
+        <button class="delete" type="button" (click)="deleteTodo(todo.id)">
+          ×
+        </button>
+      </li>
+    </ul>
+
+    <footer class="todo-footer" *ngIf="todos().length > 0">
+      <span>{{ remaining() }} remaining</span>
+      <button
+        type="button"
+        class="clear"
+        (click)="clearCompleted()"
+        *ngIf="todos().some((todo) => todo.completed)"
+      >
+        Clear completed
+      </button>
+    </footer>
+  </section>
+</main>
+
